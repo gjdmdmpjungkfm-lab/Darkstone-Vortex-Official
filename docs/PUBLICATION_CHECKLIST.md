@@ -1,6 +1,6 @@
 # Public Repository Readiness Checklist
 
-Use this checklist before changing repository visibility or publishing a source snapshot.
+This checklist tracks remaining publication-quality, licensing, build, and release verification tasks. The repository has already been made public and the Vortex 1.0 release has been published; unchecked items remain open until evidence is recorded.
 
 ## Repository hygiene
 - [ ] README accurately describes current implementation and status.
@@ -9,7 +9,7 @@ Use this checklist before changing repository visibility or publishing a source 
 - [ ] No credentials, tokens, signing keys, private logs, or personal data are present.
 - [ ] Build outputs and local machine files are excluded.
 - [ ] Issue and pull request templates are reviewed.
-- [ ] Public repository visibility is intentional and approved.
+- [x] Public repository visibility is intentional and approved.
 
 ## Source and licensing
 - [ ] Exact source commit and upstream revision are recorded.
