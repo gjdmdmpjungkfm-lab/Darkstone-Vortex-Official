@@ -113,7 +113,7 @@ Active development, experiments, unfinished changes, and the private implementat
 | Public source snapshot | Published in this repository; see `vortex-source/` and its scope notes |
 | Official APK | Published as Vortex 1.0 in [GitHub Releases](../../releases/tag/v1.0) |
 | Device compatibility | OPPO Reno12 F 4G (CPH2687) physically tested; one game's initial test showed performance of up to approximately 11 FPS; results vary by game; broader compatibility remains unverified |
-| Third-party license audit | Required before publication |
+| Third-party license audit | Incomplete; required notices and redistribution obligations must be verified before further redistribution |
 
 See the [roadmap](docs/ROADMAP.md) for project milestones.
 
