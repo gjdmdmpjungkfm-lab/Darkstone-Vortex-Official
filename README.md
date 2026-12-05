@@ -13,7 +13,7 @@
 ---
 
 > [!IMPORTANT]
-> **Pre-release repository.** This repository is being prepared for its public launch. The official Vortex APK is planned for publication with the public source release. Release notes and verified compatibility information will accompany the APK.
+> **Public source snapshot — Vortex 1.0.** The official repository is public. Download the published APK from [GitHub Releases](../../releases/tag/v1.0). Compatibility is device- and game-dependent; see the testing and licensing documents for current limitations.
 
 ## About
 
@@ -61,7 +61,7 @@ Performance also varies by game and hardware. Not every demanding Windows game c
 
 Darkstone Vortex is based on **Winlator v11.2.0** as its initial compatibility baseline. In technical terms, it is a customized Winlator-derived project. It retains and adapts existing compatibility components while adding a substantially redesigned Android application experience and original Vortex functionality.
 
-Winlator-derived and other third-party components remain subject to their own licenses. The exact source revision, submodules, bundled components, modifications, and redistribution obligations must be audited before publication. Vortex-specific proprietary systems are kept outside the public source snapshot.
+Winlator-derived and other third-party components remain subject to their own licenses. The exact source revision, submodules, bundled components, modifications, and redistribution obligations still require a complete release-specific audit. Vortex-specific proprietary systems are kept outside the public source snapshot.
 
 ### Long-term direction: universal fork adaptation and dynamic paths
 
@@ -107,11 +107,11 @@ Active development, experiments, unfinished changes, and the private implementat
 | Area | Status |
 |---|---|
 | Winlator compatibility foundation | Base identified; exact release snapshot and license audit pending |
-| Vortex application and interface | Custom development; public release snapshot in preparation |
+| Vortex application and interface | Public Vortex 1.0 source overlay snapshot published; not a complete standalone Winlator source tree |
 | Vortex RenderMind | Experimental; tested but not fully validated; may work partially, incorrectly, or not at all |
 | Other five Vortex systems | Planned; no implementation status claimed here |
-| Public source snapshot | Publication preparation in progress |
-| Official APK | Planned for publication with the public release |
+| Public source snapshot | Published in this repository; see `vortex-source/` and its scope notes |
+| Official APK | Published as Vortex 1.0 in [GitHub Releases](../../releases/tag/v1.0) |
 | Device compatibility | OPPO Reno12 F 4G (CPH2687) physically tested; one game's initial test showed performance of up to approximately 11 FPS; results vary by game; broader compatibility remains unverified |
 | Third-party license audit | Required before publication |
 
@@ -119,7 +119,7 @@ See the [roadmap](docs/ROADMAP.md) for project milestones.
 
 ## Downloads
 
-The official Vortex APK is planned to be published through [GitHub Releases](../../releases) with the public release. The release should include its version information, release notes, checksum, and available compatibility details.
+The official **Vortex 1.0** APK is available through [GitHub Releases](../../releases/tag/v1.0). Review the release notes and checksum before installing. Compatibility remains limited to the devices and games actually tested.
 
 ## Documentation
 
