@@ -1,0 +1,747 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Darkstone Vortex: container settings in four sections (Main, Graphics, Performance, Advanced).
+     Labels carry their text in android:tag as "RU|EN" and VortexContainerEditFragment applies the language chosen with the RU/EN button. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#080A12">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+
+        <!-- Section rail -->
+        <LinearLayout
+            android:layout_width="176dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:tag="Настройки контейнера|Container settings"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/VTabMain"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:padding="12dp"
+                android:tag="Основное|Main"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/VTabGraphics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:padding="12dp"
+                android:tag="Графика|Graphics"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/VTabPerformance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:padding="12dp"
+                android:tag="Производительность|Performance"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/VTabAdvanced"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:padding="12dp"
+                android:tag="Дополнительно|Advanced"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ScrollView
+            android:id="@+id/VScroll"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="88dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <!-- ============ MAIN ============ -->
+                <LinearLayout
+                    android:id="@+id/VSecMain"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/vortex_card_bg"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:tag="Контейнер|Container"
+                            android:textColor="#35D9FF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:tag="Название|Name"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <EditText
+                            style="@style/EditText"
+                            android:id="@+id/ETName"
+                            android:layout_width="match_parent"
+                            android:inputType="textCapSentences" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:tag="Разрешение экрана|Screen size"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="bottom">
+
+                            <Spinner
+                                style="@style/ComboBox"
+                                android:id="@+id/SScreenSize"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:entries="@array/screen_size_entries" />
+
+                            <LinearLayout
+                                android:id="@+id/LLCustomScreenSize"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="bottom"
+                                android:layout_marginStart="8dp"
+                                android:visibility="gone">
+
+                                <EditText
+                                    style="@style/EditText"
+                                    android:id="@+id/ETScreenWidth"
+                                    android:layout_width="78dp"
+                                    android:inputType="number" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="4dp"
+                                    android:layout_marginEnd="4dp"
+                                    android:layout_marginBottom="10dp"
+                                    android:text="x"
+                                    android:textColor="#FFFFFF"
+                                    android:textStyle="bold" />
+
+                                <EditText
+                                    style="@style/EditText"
+                                    android:id="@+id/ETScreenHeight"
+                                    android:layout_width="78dp"
+                                    android:inputType="number" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/LLWineVersion"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:tag="Версия Wine|Wine version"
+                                android:textColor="#A9A3C7"
+                                android:textSize="12sp" />
+
+                            <Spinner
+                                style="@style/ComboBox"
+                                android:id="@+id/SWineVersion"
+                                android:layout_width="match_parent" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/vortex_card_bg"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:tag="Звук и индикатор|Sound and overlay"
+                            android:textColor="#35D9FF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:tag="Аудиодрайвер|Audio driver"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <Spinner
+                                style="@style/ComboBox"
+                                android:id="@+id/SAudioDriver"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:entries="@array/audio_driver_entries" />
+
+                            <ImageButton
+                                style="@style/ListMenuButton"
+                                android:id="@+id/BTAudioDriverConfig"
+                                android:src="@drawable/icon_audio_settings" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:tag="Показ FPS на экране|FPS overlay"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <Spinner
+                            style="@style/ComboBox"
+                            android:id="@+id/SHUDMode"
+                            android:layout_width="match_parent"
+                            android:entries="@array/hud_mode_entries" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- ============ GRAPHICS ============ -->
+                <LinearLayout
+                    android:id="@+id/VSecGraphics"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/vortex_card_bg"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:tag="Видеодрайвер|Graphics driver"
+                            android:textColor="#35D9FF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1" />
+
+                        <LinearLayout
+                            android:id="@+id/LLGraphicsDriver"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/vortex_card_bg"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:tag="DirectX-обёртка|DirectX wrapper"
+                                android:textColor="#35D9FF"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:textAllCaps="true"
+                                android:letterSpacing="0.1" />
+
+                            <ImageView
+                                android:id="@+id/BTHelpDXWrapper"
+                                style="@style/HelpButton" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/LLDXWrapper"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/vortex_card_bg"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:tag="Компоненты DirectX|DirectX components"
+                            android:textColor="#35D9FF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1" />
+
+                        <LinearLayout
+                            android:id="@+id/LLWinComponentsDirectX"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- ============ PERFORMANCE ============ -->
+                <LinearLayout
+                    android:id="@+id/VSecPerformance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/vortex_card_bg"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:tag="Эмуляция процессора (Box64)|CPU emulation (Box64)"
+                            android:textColor="#35D9FF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:tag="Пресет|Preset"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <Spinner
+                            style="@style/ComboBox"
+                            android:id="@+id/SBox64Preset"
+                            android:layout_width="match_parent" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/vortex_card_bg"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:tag="Службы Windows при запуске|Windows services at startup"
+                            android:textColor="#35D9FF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1" />
+
+                        <Spinner
+                            style="@style/ComboBox"
+                            android:id="@+id/SStartupSelection"
+                            android:layout_width="match_parent"
+                            android:layout_marginTop="8dp"
+                            android:entries="@array/startup_selection_entries" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/vortex_card_bg"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:tag="Ядра процессора|CPU cores"
+                            android:textColor="#35D9FF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:tag="64-битные приложения|64-bit apps"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <com.winlator.widget.CPUListView
+                            android:id="@+id/CPUListView"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center_horizontal" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:tag="32-битные приложения|32-bit apps"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <com.winlator.widget.CPUListView
+                            android:id="@+id/CPUListViewWoW64"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center_horizontal" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- ============ ADVANCED ============ -->
+                <LinearLayout
+                    android:id="@+id/VSecAdvanced"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/vortex_card_bg"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:tag="Windows|Windows"
+                            android:textColor="#35D9FF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:tag="Версия Windows|Windows version"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <Spinner
+                            style="@style/ComboBox"
+                            android:id="@+id/SWinVersion"
+                            android:layout_width="match_parent" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:tag="Дополнительные компоненты|Extra components"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <LinearLayout
+                            android:id="@+id/LLWinComponentsGeneral"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/vortex_card_bg"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:tag="Диски|Drives"
+                            android:textColor="#35D9FF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1" />
+
+                        <LinearLayout
+                            android:id="@+id/LLDrives"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:orientation="vertical" />
+
+                        <TextView
+                            android:id="@+id/TVDrivesEmptyText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:padding="12dp"
+                            android:tag="Нет дисков|No drives"
+                            android:textColor="#A9A3C7"
+                            android:visibility="gone" />
+
+                        <Button
+                            style="@style/ButtonNeutral"
+                            android:id="@+id/BTAddDrive"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:tag="+ Добавить диск|+ Add drive" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/vortex_card_bg"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:tag="Переменные окружения|Environment variables"
+                            android:textColor="#35D9FF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1" />
+
+                        <com.winlator.widget.EnvVarsView
+                            android:id="@+id/EnvVarsView"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp" />
+
+                        <Button
+                            style="@style/ButtonNeutral"
+                            android:id="@+id/BTAddEnvVar"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:tag="+ Добавить переменную|+ Add variable" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/vortex_card_bg"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:tag="Рабочий стол Windows|Windows desktop"
+                            android:textColor="#35D9FF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1" />
+
+                        <RadioGroup
+                            android:id="@+id/RGDesktopTheme"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <RadioButton
+                                android:id="@+id/RBLight"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:minHeight="40dp"
+                                android:buttonTint="#35D9FF"
+                                android:tag="Светлая|Light"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14sp" />
+
+                            <RadioButton
+                                android:id="@+id/RBDark"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:minHeight="40dp"
+                                android:buttonTint="#35D9FF"
+                                android:tag="Тёмная|Dark"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14sp" />
+                        </RadioGroup>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:tag="Фон|Background"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <Spinner
+                                style="@style/ComboBox"
+                                android:id="@+id/SDesktopBackgroundType"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:entries="@array/desktop_background_type_entries" />
+
+                            <com.winlator.widget.ColorPickerView
+                                android:id="@+id/CPVDesktopBackgroundColor"
+                                android:layout_width="84dp"
+                                android:layout_height="wrap_content"
+                                android:visibility="gone" />
+
+                            <com.winlator.widget.ImagePickerView
+                                android:id="@+id/IPVDesktopBackgroundImage"
+                                android:layout_width="84dp"
+                                android:layout_height="wrap_content"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:tag="Системный шрифт|System font"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <Spinner
+                            style="@style/ComboBox"
+                            android:id="@+id/SSystemFont"
+                            android:layout_width="match_parent"
+                            android:entries="@array/system_font_entries" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:tag="Размер шрифта (DPI)|Font size (DPI)"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <com.winlator.widget.SeekBar
+                            android:id="@+id/SBLogPixels"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:suffix=" dpi"
+                            app:step="24"
+                            app:minValue="96"
+                            app:maxValue="240" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:tag="Мышь в играх (DirectInput)|Mouse in games (DirectInput)"
+                            android:textColor="#A9A3C7"
+                            android:textSize="12sp" />
+
+                        <Spinner
+                            style="@style/ComboBox"
+                            android:id="@+id/SMouseWarpOverride"
+                            android:layout_width="match_parent" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/BTConfirm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="right|bottom"
+        android:layout_margin="16dp"
+        android:tint="#05101A"
+        app:backgroundTint="#35D9FF"
+        android:src="@drawable/icon_confirm" />
+</FrameLayout>

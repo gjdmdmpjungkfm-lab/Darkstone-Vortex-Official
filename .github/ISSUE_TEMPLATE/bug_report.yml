@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a reproducible problem in a Vortex build.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search existing issues first. Do not include passwords, tokens, private keys, personal data, or unsanitized private logs.
+  - type: input
+    id: version
+    attributes:
+      label: Vortex version or commit
+      placeholder: "e.g. preview build identifier"
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: "e.g. Android 16"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and chipset (optional)
+      placeholder: "Share only if comfortable"
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps that reliably reproduce the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or screenshots (optional)
+      description: Remove personal data, account identifiers, and secrets before attaching.
+    validations:
+      required: false
