@@ -25,4 +25,14 @@ This project follows the principles of [Keep a Changelog](https://keepachangelog
 
 ---
 
-There are no official application releases from this repository yet.
+## [1.0] — 2026-12-05
+
+### Released
+- Published the official Vortex 1.0 APK through GitHub Releases.
+- Published the curated Vortex application source overlay snapshot in `vortex-source/`.
+- Documented the experimental status of RenderMind and the limits of the public source snapshot.
+
+### Notes
+- The public source snapshot is not a standalone copy of the complete upstream Winlator application.
+- The third-party license inventory remains incomplete; consult `THIRD_PARTY_LICENSES.md` and `docs/LICENSING_INVENTORY.md` before redistribution.
+- Device and game compatibility claims remain limited to documented tests.
